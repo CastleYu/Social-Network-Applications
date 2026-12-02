@@ -43,3 +43,16 @@ desktop.ini
 
 # ===== 中间产物 =====
 after_pca.csv
+.tmp/
+
+# Local data and reports
+/P03preprocess/**/*.csv
+/P03preprocess/**/*.xls
+/P03preprocess/**/*.xlsx
+*.terabox.uploading.cfg
+*.sqlite3-*
+*.sqlite-*
+*.db-*
+/*.pdf
+/*.docx
+/deliverables/

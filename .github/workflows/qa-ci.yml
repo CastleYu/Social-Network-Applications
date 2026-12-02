@@ -1,0 +1,39 @@
+name: Travel QA CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: P00Application/social_media_qa_system
+    env:
+      DJANGO_SECRET_KEY: ci-only-secret-key-with-at-least-fifty-characters-123456789
+      DJANGO_DEBUG: "false"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: P00Application/social_media_qa_system/requirements/runtime.txt
+      - run: python -m pip install -r requirements/runtime.txt
+      - working-directory: P00Application/social_media_qa_system/04_TravelSphereProject/TravelQAProject
+        run: python manage.py collectstatic --noinput
+      - working-directory: P00Application/social_media_qa_system/04_TravelSphereProject/TravelQAProject
+        run: python manage.py test chat --verbosity 2
+      - working-directory: P00Application/social_media_qa_system/04_TravelSphereProject/TravelQAProject
+        run: python manage.py check --deploy --fail-level WARNING
+        env:
+          DJANGO_SECURE_SSL_REDIRECT: "true"
+          DJANGO_SESSION_COOKIE_SECURE: "true"
+          DJANGO_CSRF_COOKIE_SECURE: "true"
+          DJANGO_HSTS_SECONDS: "31536000"

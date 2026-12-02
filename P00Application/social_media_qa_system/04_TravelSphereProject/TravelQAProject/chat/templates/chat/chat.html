@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet" type="text/css">
+    <title>旅游问答系统</title>
+</head>
+<body>
+<header id="headerContainer">
+    <div id="leftButtonContainer">
+        <button id="newConversationButton" class="button" type="button">新对话</button>
+        <button id="shareButton" class="button" type="button">查看分析</button>
+    </div>
+    <h1 class="title">旅游问答</h1>
+    <div id="rightButtonContainer">
+        <button id="modelButton" class="button" type="button" aria-expanded="false">选择模型，当前模型：检索</button>
+        <div id="modelSelection" hidden>
+            <button class="modelSelectionButton" type="button" data-model="retrieval_model">检索</button>
+            <button class="modelSelectionButton" type="button" data-model="ml_model">机器学习</button>
+            <button class="modelSelectionButton" type="button" data-model="fine_tuning_model">模型微调</button>
+        </div>
+    </div>
+</header>
+<main id="dialogueContainer">
+    <section id="chatbox" role="log" aria-live="polite" aria-label="问答消息"></section>
+    <form id="messageForm">
+        <label class="sr-only" for="message">问题</label>
+        <input type="text" id="message" autocomplete="off" placeholder="请输入旅游问题">
+        <button class="button" id="send" type="submit">发送</button>
+        <button class="button" id="talk" type="button">语音</button>
+        <button class="button" id="picture" type="button">图像</button>
+        <input type="file" id="image-upload" accept="image/*" hidden>
+    </form>
+    <p id="requestStatus" role="status" aria-live="polite"></p>
+</main>
+<script src="{% static 'js/main.js' %}" type="text/javascript"></script>
+</body>
+</html>
